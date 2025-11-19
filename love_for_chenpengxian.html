@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给陈芃仙的爱心代码</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            overflow: hidden;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 100;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+            width: 90%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            opacity: 0;
+            animation: fadeIn 3s forwards;
+        }
+        
+        p:nth-child(2) { animation-delay: 1s; }
+        p:nth-child(3) { animation-delay: 2s; }
+        p:nth-child(4) { animation-delay: 3s; }
+        p:nth-child(5) { animation-delay: 4s; }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff4d79;
+            transform: rotate(45deg);
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background-color: #ff4d79;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .floating-text {
+            position: absolute;
+            color: #fff;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(255, 105, 180, 0.8);
+            opacity: 0;
+            animation: floatText 15s linear infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-20px) rotate(45deg);
+                opacity: 0.7;
+            }
+        }
+        
+        @keyframes floatText {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .floating-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="message">
+            <h1>❤️ 致我最爱的陈芃仙 ❤️</h1>
+            <p>亲爱的老婆，遇见你是我此生最大的幸运</p>
+            <p>我的仔，你的笑容是我每天的动力</p>
+            <p>cc，愿与你共度每一个春夏秋冬</p>
+            <p>爱你，直到永远...</p>
+        </div>
+    </div>
+
+    <script>
+        // 创建爱心
+        function createHearts() {
+            const container = document.getElementById('container');
+            const heartCount = 30;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                
+                // 随机位置
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                heart.style.left = `${left}%`;
+                heart.style.top = `${top}%`;
+                
+                // 随机大小
+                const size = Math.random() * 20 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                // 随机颜色
+                const colors = ['#ff4d79', '#ff85a2', '#ffb6c1', '#ff1493'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.backgroundColor = color;
+                heart.style.setProperty('--heart-color', color);
+                
+                // 随机动画延迟
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+        
+        // 创建飘落的文字
+        function createFloatingText() {
+            const container = document.getElementById('container');
+            const texts = [
+                "陈芃仙", "老婆", "仔", "cc", 
+                "我爱你", "永远在一起", "你是我的唯一",
+                "执子之手", "与子偕老", "心心相印",
+                "一生一世", "不离不弃", "我的爱人"
+            ];
+            
+            setInterval(() => {
+                const text = document.createElement('div');
+                text.className = 'floating-text';
+                text.textContent = texts[Math.floor(Math.random() * texts.length)];
+                
+                // 随机位置
+                const left = Math.random() * 100;
+                text.style.left = `${left}%`;
+                
+                // 随机动画时长
+                const duration = Math.random() * 10 + 10;
+                text.style.animationDuration = `${duration}s`;
+                
+                // 随机字体大小
+                const fontSize = Math.random() * 10 + 16;
+                text.style.fontSize = `${fontSize}px`;
+                
+                container.appendChild(text);
+                
+                // 动画结束后移除元素
+                setTimeout(() => {
+                    text.remove();
+                }, duration * 1000);
+            }, 1000);
+        }
+        
+        // 初始化
+        window.onload = function() {
+            createHearts();
+            createFloatingText();
+        };
+    </script>
+</body>
+</html>
